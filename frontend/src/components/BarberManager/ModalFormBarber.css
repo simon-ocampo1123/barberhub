@@ -1,0 +1,82 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  width: 450px;
+  max-width: 90%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+  text-align: left;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-content input {
+  margin-bottom: 15px;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.modal-content input:focus {
+  border-color: #aaa;
+}
+
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px; 
+  width: 100%;
+}
+
+.btn-añadir-cancelar {
+  padding: 12px 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #0f1c2e;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  width: 45%;
+}
+
+.btn-volver:hover,
+.btn-anadir:hover {
+  opacity: 0.9;
+}
+
+.hidden {
+  display: none;
+}
+

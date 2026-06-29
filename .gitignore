@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+
+# Archivos de entorno y configuración secreta
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+frontend/.env
+
+# Compilación y producción (Vite genera dist)
+dist/
+dist-ssr/
+
+# Logs de error/depuración
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Configuraciones de editores de código (VS Code / JetBrains)
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Subidas de archivos locales del backend (imágenes de barberos/cortes subidas en desarrollo)
+backend/uploads/*
+!backend/uploads/.gitkeep

@@ -1,0 +1,251 @@
+.admin-barbero-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding-top: 60px;
+  background-color: #ffffff;
+}
+
+.admin-barbero-container h1 {
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.boton-volver {
+  background-color: #0f1c2e;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  transition: background-color 0.3s;
+}
+
+.boton-volver:hover {
+  background-color: #1a2c44;
+}
+
+.tabla-container {
+  margin-bottom: 20px;
+  width: 100%;
+  overflow-x: auto;
+  border: 2px solid black;
+}
+
+.tabla-barberos {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ddd;
+}
+
+.tabla-barberos th,
+.tabla-barberos td {
+  padding: 12px 15px;
+  text-align: center;
+  border: 2px solid black;
+}
+
+.tabla-barberos th {
+  background-color: white;
+  font-weight: bold;
+}
+
+.tabla-barberos td {
+  font-size: 14px;
+  padding: 12px 10px;
+}
+
+.tabla-barberos tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.boton-eliminar {
+  background-color: #0f1a2a;
+  color: white;
+  border: none;
+  padding: 8px 24px; 
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  text-align: center;
+}
+.boton-actualizar {
+  background-color: #0f1a2a;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+.boton-añadir {
+  background-color: #0f1a2a;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.boton-actualizar:hover {
+  background-color: #0077ee;
+}
+
+.boton-eliminar:hover {
+  background-color: #ff0000;
+}
+
+.boton-añadir:hover {
+  background-color: #1a2c44;
+}
+
+.formulario-container {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.formulario-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formulario-container input {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.botones-formulario {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.boton-guardar {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  flex: 1;
+  transition: background-color 0.3s;
+}
+
+.boton-guardar:hover {
+  background-color: #218838;
+}
+
+.boton-cancelar {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  flex: 1;
+  transition: background-color 0.3s;
+}
+
+.boton-cancelar:hover {
+  background-color: #5a6268;
+}
+
+.tabla-barberos th:nth-child(2),
+.tabla-barberos td:nth-child(2) {
+  width: 60%; /* Ajusta el ancho de la columna de NOMBRE */
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    text-align: center;
+  }
+  
+  .modal-content h2 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+  
+  .modal-buttons {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .btn-primary {
+    background: #0d1b2a;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .btn-primary:hover {
+    background: #1b263b;
+  }
+  
+  .btn-secondary {
+    background: #ccc;
+    color: black;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .btn-secondary:hover {
+    background: #b3b3b3;
+  }
+
+  
+}  

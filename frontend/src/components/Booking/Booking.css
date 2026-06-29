@@ -1,0 +1,382 @@
+/* Estilos generales */
+:root {
+    --primary-color: #4a6cf7;
+    --border-color: #e5e7eb;
+    --text-color: #111827;
+    --text-secondary: #6b7280;
+    --background-color: #ffffff;
+    --disabled-color: #f3f4f6;
+    --disabled-text: #9ca3af;
+    --star-color: #fbbf24;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+      "Helvetica Neue", sans-serif;
+    color: var(--text-color);
+    background-color: #f9fafb;
+  }
+  
+  /* Contenedor principal */
+  .container {
+    background-color: var(--background-color);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    max-width: 1200px;
+    margin: 2rem auto;
+    overflow: hidden;
+  }
+  
+  /* Cabecera */
+  .appointment-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .nav-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+  }
+  
+  .nav-button:hover {
+    background-color: var(--disabled-color);
+    color: var(--text-color);
+  }
+  
+  /* Contenido principal */
+  .appointment-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  @media (min-width: 768px) {
+    .appointment-content {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+  }
+  
+  /* Columnas */
+  .appointment-column {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  @media (min-width: 768px) {
+    .appointment-column {
+      border-bottom: none;
+      border-right: 1px solid var(--border-color);
+      height: 100%;
+    }
+  
+    .appointment-column:last-child {
+      border-right: none;
+    }
+  }
+  
+  .column-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Servicios */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .service-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .service-card:hover {
+    border-color: #d1d5db;
+  }
+  
+  .service-card.selected {
+    border-color: var(--primary-color);
+    background-color: rgba(74, 108, 247, 0.05);
+  }
+  
+  .service-info {
+    flex: 1;
+  }
+  
+  .service-name {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  
+  .service-details {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+  
+  .service-selector {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid #d1d5db;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .service-selector.selected {
+    border-color: var(--primary-color);
+  }
+  
+  .service-selector-inner {
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: var(--primary-color);
+    border-radius: 9999px;
+  }
+  
+  /* Barberos */
+  .barbers-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .barber-card {
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .barber-card:hover {
+    border-color: #d1d5db;
+  }
+  
+  .barber-card.selected {
+    border-color: var(--primary-color);
+  }
+  
+  .barber-image {
+    height: 8rem;
+    background-color: #ecfdf5;
+    position: relative;
+  }
+  
+  .barber-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .barber-info {
+    padding: 0.75rem;
+    text-align: center;
+  }
+  
+  .barber-name {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  
+  .barber-role {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+  }
+  
+  .barber-rating {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  
+  .star {
+    color: #e5e7eb;
+    font-size: 1rem;
+  }
+  
+  .star.filled {
+    color: var(--star-color);
+  }
+  
+  /* Calendario */
+  .calendar-container {
+    margin-bottom: 1.5rem;
+  }
+  
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  .calendar-month {
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  
+  .calendar-nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .calendar-nav-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+  }
+  
+  .calendar-nav-button:hover {
+    background-color: var(--disabled-color);
+  }
+  
+  .calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.25rem;
+    text-align: center;
+  }
+  
+  .calendar-weekday {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem;
+  }
+  
+  .calendar-day {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    margin: 0 auto;
+  }
+  
+  .calendar-day:hover {
+    background-color: var(--disabled-color);
+  }
+  
+  .calendar-day.selected {
+    background-color: var(--primary-color);
+    color: white;
+  }
+  
+  /* Horarios */
+  .time-slots-title {
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  
+  .time-slots-section {
+    margin-bottom: 1rem;
+  }
+  
+  .time-slots-subtitle {
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  
+  .time-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  
+  .time-slot {
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    background: none;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .time-slot:hover:not(.disabled) {
+    border-color: #d1d5db;
+  }
+  
+  .time-slot.selected {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+  }
+  
+  .time-slot.disabled {
+    background-color: var(--disabled-color);
+    color: var(--disabled-text);
+    cursor: not-allowed;
+  }
+  
+  .select-barber-message {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Botón de confirmar */
+  .confirm-button {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 1rem;
+  }
+  
+  .confirm-button:hover:not(.disabled) {
+    background-color: #3b5fe0;
+  }
+  
+  .confirm-button.disabled {
+    background-color: var(--disabled-color);
+    color: var(--disabled-text);
+    cursor: not-allowed;
+  }
+  
+  
