@@ -14,6 +14,7 @@ export default function Register() {
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showModal, setShowModal] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -43,9 +44,8 @@ export default function Register() {
         contraseña: formData.contraseña
       });
       
-      // Registro exitoso
-      alert('Registro exitoso. Por favor inicia sesión.');
-      navigate('/login');
+      // Registro exitoso, mostrar modal
+      setShowModal(true);
       
     } catch (error) {
       setError(error.message || 'Error al registrar usuario');
@@ -139,6 +139,30 @@ export default function Register() {
           ¿Ya tienes una cuenta? <Link to="/login">Inicia sesión aquí</Link>
         </p>
       </div>
+
+      {/* Modal de Registro Exitoso */}
+      {showModal && (
+        <div className="register-modal-overlay">
+          <div className="register-modal">
+            <div className="register-modal-content">
+              <div className="register-modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 6L9 17L4 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <h2 className="register-modal-title">¡Registro Exitoso!</h2>
+              <p className="register-modal-message">Tu cuenta ha sido creada correctamente. Ya puedes iniciar sesión en Barber Hub.</p>
+              
+              <button 
+                className="register-modal-button"
+                onClick={() => navigate('/login')}
+              >
+                Ir a Iniciar Sesión
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

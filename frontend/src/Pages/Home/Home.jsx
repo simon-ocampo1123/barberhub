@@ -1,13 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState, useRef } from 'react';
 import './Home.css';
-import logo from '../../assets/images/logo.png'; 
+import logo from '../../assets/images/logo.png';
 
 
-import instagram from '../../assets/images/instagram.png'; 
-import facebook from '../../assets/images/facebook.png'; 
-import twitter from '../../assets/images/twitter.png'; 
-import tiktok from '../../assets/images/tiktok.png'; 
+import instagram from '../../assets/images/instagram.png';
+import facebook from '../../assets/images/facebook.png';
+import twitter from '../../assets/images/twitter.png';
+import tiktok from '../../assets/images/tiktok.png';
 
 function Home() {
   const navigate = useNavigate();
@@ -45,14 +45,14 @@ function Home() {
       }
     };
     fetch("http://localhost:3001/api/getBarbers")
-    .then((response) => response.json())
-    .then((data) => setBarberos(data))
-    .catch((error) => console.error("Error al obtener barberos:", error));
+      .then((response) => response.json())
+      .then((data) => setBarberos(data))
+      .catch((error) => console.error("Error al obtener barberos:", error));
 
     fetch("http://localhost:3001/api/getServicios")
-    .then((response) => response.json())
-    .then((data) => setServicios(data))
-    .catch((error) => console.error("Error al obtener servicios:", error));
+      .then((response) => response.json())
+      .then((data) => setServicios(data))
+      .catch((error) => console.error("Error al obtener servicios:", error));
 
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
@@ -99,9 +99,9 @@ function Home() {
     <div className="app">
       <nav className="navbar">
         <div className="logo">
-          <img 
-            src={logo || "/placeholder.svg"}  
-            alt="Logo Barber Hub" 
+          <img
+            src={logo || "/placeholder.svg"}
+            alt="Logo Barber Hub"
             className="logo-image"
           />
         </div>
@@ -112,7 +112,7 @@ function Home() {
           <li><a href="#nosotros">NOSOTROS</a></li>
           {user ? (
             <li className="user-menu-container" ref={menuRef}>
-              <button 
+              <button
                 className="user-profile-button"
                 onClick={() => setMenuOpen(!menuOpen)}
               >
@@ -121,17 +121,17 @@ function Home() {
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
                 <span>{user.rol === 'administrador' ? 'Administrador' : user.nombre}</span>
-                <svg 
-                  className={`arrow-icon ${menuOpen ? 'up' : 'down'}`} 
-                  viewBox="0 0 24 24" 
-                  fill="none" 
-                  stroke="currentColor" 
+                <svg
+                  className={`arrow-icon ${menuOpen ? 'up' : 'down'}`}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
                   strokeWidth="2"
                 >
                   <polyline points={menuOpen ? "18 15 12 9 6 15" : "6 9 12 15 18 9"}></polyline>
                 </svg>
               </button>
-              
+
               {menuOpen && (
                 <div className="user-dropdown-menu">
                   <div className="user-stats">
@@ -148,7 +148,7 @@ function Home() {
                       <span className="stat-label">Rating</span>
                     </div>
                   </div>
-                  
+
                   <div className="menu-options">
                     {/* Opción común: Mi Perfil */}
                     <button onClick={() => navigate('/profile')} className="menu-option">
@@ -162,7 +162,7 @@ function Home() {
                     {/* Si es administrador, mostrar solo "Ir al Panel" */}
                     {user.rol === 'administrador' ? (
                       <>
-                       <button onClick={() => navigate('/Dashboard')} className="menu-option">
+                        <button onClick={() => navigate('/Dashboard')} className="menu-option">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M3 10h18M5 6h14M4 14h16M6 18h12"></path>
                           </svg>
@@ -171,24 +171,7 @@ function Home() {
                       </>
                     ) : (
                       <>
-                        {/* Si NO es administrador, mostrar las opciones de citas y notificaciones */}
-                        <button onClick={() => navigate('/appointments')} className="menu-option">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                          </svg>
-                          <span>Mis Citas</span>
-                        </button>
 
-                        <button onClick={() => navigate('/notifications')} className="menu-option">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                          </svg>
-                          <span>Notificaciones</span>
-                        </button>
                       </>
                     )}
 
@@ -208,9 +191,9 @@ function Home() {
             </li>
           ) : (
             <li>
-              <a 
-                href="#login" 
-                className="login-btn" 
+              <a
+                href="#login"
+                className="login-btn"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/login');
@@ -228,7 +211,7 @@ function Home() {
         <div className="hero-content">
           <h1>Bienvenidos a Barber Hub</h1>
           <p>Cortes perfectos, afeitados impecables y atención de expertos. Reserva tu cita y eleva tu estilo.</p>
-          <button 
+          <button
             className="cta-button"
             onClick={() => navigate(user ? '/booking' : '/register')}
           >
@@ -255,9 +238,9 @@ function Home() {
             <div className="service-card">
               <div className="service-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M7 8a5 5 0 1 0 0-10A5 5 0 0 0 7 8z"/>
-                  <path d="M7 3v10M4 8h6M15 8a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
-                  <path d="M15 3v10M12 8h6"/>
+                  <path d="M7 8a5 5 0 1 0 0-10A5 5 0 0 0 7 8z" />
+                  <path d="M7 3v10M4 8h6M15 8a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />
+                  <path d="M15 3v10M12 8h6" />
                 </svg>
               </div>
               <h3>Cabello</h3>
@@ -266,7 +249,7 @@ function Home() {
             <div className="service-card">
               <div className="service-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M3 3l18 18M9 9l-6 6M15 15l6 6M3 21l18-18"/>
+                  <path d="M3 3l18 18M9 9l-6 6M15 15l6 6M3 21l18-18" />
                 </svg>
               </div>
               <h3>Barba</h3>
@@ -275,8 +258,8 @@ function Home() {
             <div className="service-card">
               <div className="service-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                  <path d="M12 3v18M3 12h18"/>
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <path d="M12 3v18M3 12h18" />
                 </svg>
               </div>
               <h3>Limpieza</h3>
@@ -313,16 +296,16 @@ function Home() {
             ))}
           </div>
 
-          <button 
+          <button
             className="reserve-button"
-            onClick={() => navigate(user ? '/appointments' : '/login')}
+            onClick={() => navigate(user ? '/booking' : '/login')}
           >
             Quiero reservar
           </button>
         </div>
 
         <div className="scroll-indicator down" onClick={scrollToAbout}>
-          <span className="arrow-down black"></span> {/* Flecha negra */}
+          <span className="arrow-down"></span> {/* Flecha negra */}
         </div>
       </section>
 
@@ -334,15 +317,15 @@ function Home() {
 
         <div className="about-content">
           <h2>Quienes somos</h2>
-          
+
           <div className="about-text">
             <p>
-              En Barber Hub, somos más que una barbería tradicional - somos un espacio donde el arte del 
-              barbering se encuentra con el estilo contemporáneo. Fundada en 2024, nuestra barbería se ha 
-              convertido en un referente en el cuidado personal masculino, combinando técnicas tradicionales con 
+              En Barber Hub, somos más que una barbería tradicional - somos un espacio donde el arte del
+              barbering se encuentra con el estilo contemporáneo. Fundada en 2024, nuestra barbería se ha
+              convertido en un referente en el cuidado personal masculino, combinando técnicas tradicionales con
               las últimas tendencias.
             </p>
-            
+
             <p>
               Contamos con un equipo de maestros barberos altamente capacitados y apasionados por su trabajo
             </p>
@@ -357,11 +340,11 @@ function Home() {
         </div>
 
         <div className="scroll-indicator down" onClick={scrollToBarbers}>
-          <span className="arrow-down black"></span> {/* Flecha negra */}
+          <span className="arrow-down"></span> {/* Flecha negra */}
         </div>
       </section>
 
-      
+
 
       {/* Sección Barberos */}
       <section id="barberos" className="barbers">
@@ -373,25 +356,25 @@ function Home() {
           <h2>Nuestros Barberos</h2>
 
           <div className="barbers-grid">
-          {barberos.length > 0 ? (
-            barberos.map((barbero) => (
-              <div className="barber-card" key={barbero.id}>
-                <img
-                  src={barbero.foto_perfil || "/placeholder.svg"}
-                  alt={barbero.nombre}
-                  className="barber-image"
-                />
-                <h3>{barbero.nombre}</h3>
-              </div>
-            ))
-          ) : (
-            <p>No hay barberos disponibles.</p>
-          )}
+            {barberos.length > 0 ? (
+              barberos.map((barbero) => (
+                <div className="barber-card" key={barbero.id}>
+                  <img
+                    src={barbero.foto_perfil || "/placeholder.svg"}
+                    alt={barbero.nombre}
+                    className="barber-image"
+                  />
+                  <h3>{barbero.nombre}</h3>
+                </div>
+              ))
+            ) : (
+              <p>No hay barberos disponibles.</p>
+            )}
+          </div>
         </div>
-        </div>
-          {/*secion donde mostrar los barbero*/}
+        {/*secion donde mostrar los barbero*/}
         <div className="scroll-indicator down" onClick={scrollToFooter}>
-          <span className="arrow-down black"></span> {/* Flecha negra */}
+          <span className="arrow-down"></span> {/* Flecha negra */}
         </div>
       </section>
 

@@ -38,7 +38,7 @@ export default function AppointmentForm() {
   useEffect(() => {
     if (fechaSeleccionada && barberoSeleccionado) {
       const fechaFormateada = format(fechaSeleccionada, "yyyy-MM-dd");
-  
+
       fetch(`http://localhost:3001/api/getHorarios?fecha=${fechaFormateada}&barbero=${barberoSeleccionado}`)
         .then((response) => response.json())
         .then((data) => {
@@ -48,7 +48,7 @@ export default function AppointmentForm() {
         .catch((error) => console.error("Error al obtener horarios:", error));
     }
   }, [fechaSeleccionada, barberoSeleccionado]);
-  
+
 
   // Función para alternar la selección de servicios
   const toggleServicio = (servicioId) => {
@@ -281,14 +281,14 @@ export default function AppointmentForm() {
               </div>
               <h2 className="modal-title">¡Cita Agendada!</h2>
               <p className="modal-message">Tu lugar ha sido reservado correctamente.</p>
-              
+
               <div className="modal-details">
                 <p><strong>Fecha:</strong> <span>{format(fechaSeleccionada, "dd 'de' MMMM", { locale: es })}</span></p>
                 <p><strong>Hora:</strong> <span>{horaSeleccionada}</span></p>
               </div>
 
-              <button 
-                className="modal-button" 
+              <button
+                className="modal-button"
                 onClick={() => {
                   setShowModal(false)
                   navigate('/')

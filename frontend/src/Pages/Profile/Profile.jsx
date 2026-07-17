@@ -23,80 +23,61 @@ export default function Profile() {
       {/* Header Area */}
       <div className="profile-header">
         <button className="back-button" onClick={() => navigate(-1)}>
-          <ChevronLeft /> Volver
+          <ChevronLeft size={24} />
         </button>
-        <h2>Mi Perfil</h2>
+        <h2>Perfil</h2>
       </div>
 
       <div className="profile-content">
-        {/* Card Principal de Info */}
-        <div className="profile-card user-info-card">
-          <div className="user-avatar">
+        {/* Cabecera del Usuario Centrada */}
+        <div className="profile-hero">
+          <div className="user-avatar-large">
             <span>{user.nombre ? user.nombre.charAt(0).toUpperCase() : 'U'}</span>
           </div>
-          <div className="user-details">
-            <h3 className="user-name">{user.nombre}</h3>
-            <span className="user-role">{user.rol === 'cliente' ? 'Cliente VIP' : 'Miembro del Equipo'}</span>
+          <h3 className="user-name-large">{user.nombre}</h3>
+          <span className="user-role-badge">{user.rol === 'cliente' ? 'Cliente VIP' : 'Staff'}</span>
+        </div>
+
+        {/* Stats Section */}
+        <div className="profile-stats-modern">
+          <div className="stat-modern-box">
+            <span className="stat-modern-value">8</span>
+            <span className="stat-modern-label">Citas</span>
+          </div>
+          <div className="stat-modern-divider"></div>
+          <div className="stat-modern-box">
+            <span className="stat-modern-value">120</span>
+            <span className="stat-modern-label">Puntos</span>
+          </div>
+          <div className="stat-modern-divider"></div>
+          <div className="stat-modern-box">
+            <span className="stat-modern-value">4.9</span>
+            <span className="stat-modern-label">Rating</span>
           </div>
         </div>
 
-        {/* Stats Section (Inspirado en el diseño solicitado) */}
-        <div className="profile-stats">
-          <div className="stat-box">
-            <div className="stat-value">8</div>
-            <div className="stat-label">Visitas</div>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-box">
-            <div className="stat-value">120</div>
-            <div className="stat-label">Puntos</div>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-box">
-            <div className="stat-value">4.9</div>
-            <div className="stat-label">Rating</div>
-          </div>
-        </div>
-
-        {/* Sección de Accesos Rápidos */}
-        <div className="profile-card links-card">
-          <div 
-            className="profile-link-item"
-            onClick={() => navigate('/mis-citas')}
-          >
-            <div className="link-item-left">
-              <div className="info-icon"><CalendarIcon size={20} /></div>
-              <span className="link-text">Mis Citas</span>
+        {/* Menú de Opciones */}
+        <div className="profile-menu">
+          <div className="menu-group">
+            <div 
+              className="menu-item"
+              onClick={() => navigate('/mis-citas')}
+            >
+              <div className="menu-item-icon"><CalendarIcon size={20} /></div>
+              <div className="menu-item-content">
+                <span className="menu-item-title">Mis Citas</span>
+                <span className="menu-item-subtitle">Historial y próximas reservas</span>
+              </div>
+              <ChevronRight size={20} className="menu-chevron" />
             </div>
-            <ChevronRight size={20} className="link-chevron" />
-          </div>
-        </div>
-
-        {/* Datos Personales */}
-        <div className="profile-card section-card">
-          <h4 className="section-title">Información Personal</h4>
-          
-          <div className="info-row">
-            <div className="info-icon"><User size={20} /></div>
-            <div className="info-text">
-              <span className="info-label">Nombre Completo</span>
-              <span className="info-value">{user.nombre}</span>
-            </div>
-          </div>
-
-          <div className="info-row">
-            <div className="info-icon"><Mail size={20} /></div>
-            <div className="info-text">
-              <span className="info-label">Correo Electrónico</span>
-              <span className="info-value">{user.correo}</span>
-            </div>
-          </div>
-
-          <div className="info-row">
-            <div className="info-icon"><Phone size={20} /></div>
-            <div className="info-text">
-              <span className="info-label">Teléfono</span>
-              <span className="info-value">{user.telefono || 'No registrado'}</span>
+            
+            <div className="menu-item">
+              <div className="menu-item-icon"><User size={20} /></div>
+              <div className="menu-item-content">
+                <span className="menu-item-title">Datos Personales</span>
+                <span className="menu-item-subtitle">{user.correo} • {user.telefono || 'Sin teléfono'}</span>
+              </div>
+              <ChevronRight size={20} className="menu-chevron" />
             </div>
           </div>
         </div>

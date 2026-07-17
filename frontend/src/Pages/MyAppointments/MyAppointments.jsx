@@ -47,12 +47,13 @@ export default function MyAppointments() {
 
   // Filtrar citas según la pestaña activa (y fecha actual si quisieramos, pero usaremos el estado)
   // Asumimos: 'pendiente' y 'confirmada' son Próximas. 'completada' y 'cancelada' son Pasadas.
-  const proximas = citas.filter(cita => cita.estado === 'pendiente' || cita.estado === 'confirmada');
-  const pasadas = citas.filter(cita => cita.estado === 'completada' || cita.estado === 'cancelada');
+  const proximas = (citas || []).filter(cita => cita.estado === 'pendiente' || cita.estado === 'confirmada');
+  const pasadas = (citas || []).filter(cita => cita.estado === 'completada' || cita.estado === 'cancelada');
 
   const citasAVisualizar = activeTab === 'proximas' ? proximas : pasadas;
 
   const formatDate = (dateString) => {
+    if (!dateString) return 'Fecha no definida';
     try {
       // Manejar formato 'YYYY-MM-DD' vs ISO
       const date = dateString.includes('T') ? parseISO(dateString) : new Date(dateString + 'T00:00:00');
@@ -63,6 +64,7 @@ export default function MyAppointments() {
   };
 
   const formatHora = (horaString) => {
+    if (!horaString) return 'Hora no definida';
     try {
       const [horas, minutos] = horaString.split(':');
       const date = new Date();
@@ -78,7 +80,7 @@ export default function MyAppointments() {
       {/* Header Area */}
       <div className="appointments-header">
         <button className="back-button" onClick={() => navigate(-1)}>
-          <ChevronLeft /> Volver
+          <ChevronLeft size={24} />
         </button>
         <h2>Mis Citas</h2>
       </div>
@@ -142,10 +144,10 @@ export default function MyAppointments() {
                 <div className="appointment-card-header">
                   <div className="service-info">
                     <h3 className="service-name">{cita.servicio_nombre || 'Servicio General'}</h3>
-                    <span className={`status-badge status-${cita.estado}`}>
+                    <span className={`status-badge status-${cita.estado || 'pendiente'}`}>
                       {cita.estado === 'pendiente' && <Clock3 size={14} />}
                       {cita.estado === 'completada' && <CheckCircle size={14} />}
-                      {cita.estado.charAt(0).toUpperCase() + cita.estado.slice(1)}
+                      {(cita.estado || 'pendiente').charAt(0).toUpperCase() + (cita.estado || 'pendiente').slice(1)}
                     </span>
                   </div>
                   <div className="service-price">

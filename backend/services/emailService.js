@@ -22,16 +22,20 @@ const emailService = {
       to: email,
       subject: 'Código de verificación - Barber Hub',
       html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 5px;">
-          <h2 style="color: #333; text-align: center;">Barber Hub</h2>
-          <p style="font-size: 16px; line-height: 1.5;">Hola,</p>
-          <p style="font-size: 16px; line-height: 1.5;">Has solicitado restablecer tu contraseña. Utiliza el siguiente código de verificación:</p>
-          <div style="text-align: center; margin: 30px 0;">
-            <div style="font-size: 24px; font-weight: bold; letter-spacing: 8px; padding: 15px; background-color: #f5f5f5; border-radius: 5px; display: inline-block;">${code}</div>
+        <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 30px; background-color: #0B0F19; color: #F8FAFC; border-radius: 12px; border: 1px solid #1E293B;">
+          <div style="text-align: center; margin-bottom: 30px;">
+            <h2 style="color: #D4AF37; font-size: 26px; margin: 0; text-transform: uppercase; letter-spacing: 3px; font-weight: 700;">Barber Hub</h2>
+            <div style="height: 2px; width: 60px; background-color: #D4AF37; margin: 15px auto 0;"></div>
           </div>
-          <p style="font-size: 16px; line-height: 1.5;">Este código expirará en 15 minutos.</p>
-          <p style="font-size: 16px; line-height: 1.5;">Si no solicitaste restablecer tu contraseña, puedes ignorar este correo.</p>
-          <p style="font-size: 16px; line-height: 1.5; margin-top: 30px;">Saludos,<br>El equipo de Barber Hub</p>
+          <p style="font-size: 16px; line-height: 1.6; color: #E2E8F0;">Hola,</p>
+          <p style="font-size: 16px; line-height: 1.6; color: #E2E8F0;">Has solicitado restablecer tu contraseña. Utiliza el siguiente código de verificación:</p>
+          <div style="text-align: center; margin: 40px 0;">
+            <div style="font-size: 32px; font-weight: bold; letter-spacing: 12px; padding: 20px 20px 20px 32px; background-color: #151A28; color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 8px; display: inline-block; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);">${code}</div>
+          </div>
+          <p style="font-size: 15px; line-height: 1.6; color: #94A3B8;">Este código expirará en 15 minutos.</p>
+          <p style="font-size: 15px; line-height: 1.6; color: #94A3B8;">Si no solicitaste restablecer tu contraseña, puedes ignorar este correo de forma segura.</p>
+          <hr style="border: none; border-top: 1px solid #1E293B; margin: 30px 0;">
+          <p style="font-size: 14px; line-height: 1.6; color: #94A3B8; text-align: center;">Saludos cordiales,<br><strong style="color: #F8FAFC;">El equipo de Barber Hub</strong></p>
         </div>
       `,
     };

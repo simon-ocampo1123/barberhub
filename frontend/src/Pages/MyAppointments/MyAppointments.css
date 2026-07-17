@@ -19,6 +19,7 @@
   padding: 1.5rem;
   display: flex;
   align-items: center;
+  justify-content: center;
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
@@ -30,6 +31,23 @@
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0;
+}
+
+/* Botón Volver */
+.back-button {
+  position: absolute;
+  left: 1.5rem;
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.back-button:hover {
+  color: var(--primary-color);
 }
 
 .appointments-content {

@@ -11,6 +11,7 @@ export default function ForgotPassword() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showModal, setShowModal] = useState(false);
   const navigate = useNavigate();
 
   const handleEmailSubmit = async (e) => {
@@ -70,8 +71,7 @@ export default function ForgotPassword() {
     
     try {
       await passwordService.resetPassword(email, code, newPassword);
-      alert('¡Contraseña actualizada exitosamente!');
-      navigate('/login');
+      setShowModal(true);
     } catch (error) {
       setError(error.message || 'Error al actualizar la contraseña. Inténtalo de nuevo.');
     } finally {
@@ -232,6 +232,29 @@ export default function ForgotPassword() {
           </>
         )}
       </div>
+
+      {/* Modal de Éxito */}
+      {showModal && (
+        <div className="forgot-modal-overlay">
+          <div className="forgot-modal">
+            <div className="forgot-modal-content">
+              <div className="forgot-modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 6L9 17L4 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <h2 className="forgot-modal-title">¡Éxito!</h2>
+              <p className="forgot-modal-message">¡Contraseña actualizada exitosamente!</p>
+              <button 
+                className="forgot-modal-button"
+                onClick={() => navigate('/login')}
+              >
+                Aceptar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
