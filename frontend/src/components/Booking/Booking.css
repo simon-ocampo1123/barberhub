@@ -150,7 +150,11 @@ body {
   font-size: 1.05rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
-  color: var(--text-primary);
+  color: #ffffff;
+}
+
+.service-card.selected .service-name {
+  color: #ffffff;
 }
 
 .service-details {

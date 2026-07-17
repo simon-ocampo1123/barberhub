@@ -5,6 +5,16 @@ import { ChevronLeft, ChevronRight, X, CheckCircle2 } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import './Booking.css';
 
+// Utilidad para formatear la hora (24h -> 12h AM/PM)
+const formatHoraNormal = (hora24) => {
+  if (!hora24) return '';
+  const [horaStr, minStr] = hora24.split(':');
+  const horaNum = parseInt(horaStr, 10);
+  const ampm = horaNum >= 12 ? 'PM' : 'AM';
+  const hora12 = horaNum % 12 || 12;
+  return `${hora12}:${minStr} ${ampm}`;
+};
+
 export default function AppointmentForm() {
   const navigate = useNavigate()
 
@@ -42,8 +52,26 @@ export default function AppointmentForm() {
       fetch(`http://localhost:3001/api/getHorarios?fecha=${fechaFormateada}&barbero=${barberoSeleccionado}`)
         .then((response) => response.json())
         .then((data) => {
-          console.log("Horarios recibidos:", data); // Verifica si el backend está enviando algo válido
-          setHorarios(data);
+          const hoy = new Date();
+          const esHoy = format(fechaSeleccionada, "yyyy-MM-dd") === format(hoy, "yyyy-MM-dd");
+          const horaActual = hoy.getHours();
+          const minutoActual = hoy.getMinutes();
+
+          const procesarHorario = (arr) => arr.map(h => {
+             if (esHoy) {
+               const [hora, min] = h.hora.split(':').map(Number);
+               // Si la hora ya pasó (con margen de gracia, ej: pasada exactitud)
+               if (hora < horaActual || (hora === horaActual && min <= minutoActual)) {
+                 return null; // Será filtrada
+               }
+             }
+             return h;
+          }).filter(Boolean);
+
+          setHorarios({
+            mañana: procesarHorario(data.mañana || []),
+            tarde: procesarHorario(data.tarde || [])
+          });
         })
         .catch((error) => console.error("Error al obtener horarios:", error));
     }
@@ -233,7 +261,7 @@ export default function AppointmentForm() {
                         className={`time-slot ${horaSeleccionada === horario.hora ? "selected" : ""} ${!horario.disponible ? "disabled" : ""}`}
                         onClick={() => horario.disponible && setHoraSeleccionada(horario.hora)}
                       >
-                        {horario.hora}
+                        {formatHoraNormal(horario.hora)}
                       </button>
                     ))}
                 </div>
@@ -250,7 +278,7 @@ export default function AppointmentForm() {
                         className={`time-slot ${horaSeleccionada === horario.hora ? "selected" : ""} ${!horario.disponible ? "disabled" : ""}`}
                         onClick={() => horario.disponible && setHoraSeleccionada(horario.hora)}
                       >
-                        {horario.hora}
+                        {formatHoraNormal(horario.hora)}
                       </button>
                     ))}
                 </div>

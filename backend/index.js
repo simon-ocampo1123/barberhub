@@ -12,6 +12,7 @@ const getBarbers = require('./routes/barberHomeRoutes');
 const getServicios = require('./routes/servicesHomeRoutes');
 const getHorarios = require('./routes/horarioRoutes');
 const citasRoutes = require('./routes/citasRoutes');
+const initCronJobs = require('./services/cronService');
 
 // Configuración de Multer
 const storage = multer.diskStorage({
@@ -76,6 +77,9 @@ app.listen(PORT, async () => {
   const connected = await testConnection();
   if (connected) {
     console.log('Listo para recibir solicitudes');
+    
+    // Inicializar tareas programadas (cron jobs)
+    initCronJobs();
   } else {
     console.log('El servidor se ha iniciado pero hay problemas con la base de datos');
   }
