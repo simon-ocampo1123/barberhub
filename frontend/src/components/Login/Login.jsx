@@ -41,7 +41,7 @@ export default function Login() {
       
       // Redirigir según el rol ((se puede borrar))
       if (response.user.rol === 'administrador' || response.user.rol === 'barbero') {
-        navigate('/'); // Administradores y barberos van al dashboard
+        navigate('/dashboard'); // Administradores y barberos van al dashboard
       } else {
         navigate('/'); // Usuarios normales van a la página de inicio
       }
@@ -90,10 +90,7 @@ export default function Login() {
 
           {error && <p className="error-message">{error}</p>}
 
-          <div className="options">
-            <label>
-              <input type="checkbox" /> Recordar
-            </label>
+          <div className="options" style={{ justifyContent: 'flex-end' }}>
             <Link to="/forgot-password" className="forgot-password">¿Olvidaste tu contraseña?</Link>
           </div>
 

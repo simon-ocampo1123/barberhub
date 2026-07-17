@@ -32,7 +32,8 @@ const insertarBarbero = async (req, res) => {
       INSERT INTO barberos (usuario_id, descripcion, foto_perfil)
       VALUES (?, ?, ?)
     `;
-    const consulta = await db.query(queryBarbero, [usuarioId, descripcion, foto.path]);
+    const rutaFoto = 'uploads/' + foto.filename;
+    const consulta = await db.query(queryBarbero, [usuarioId, descripcion, rutaFoto]);
 
     console.log('Barbero insertado correctamente');
     console.log(consulta)
@@ -57,7 +58,7 @@ const obtenerBarberos = async (req, res) => {
       SELECT b.id, u.nombre, u.telefono, u.correo, b.descripcion, b.foto_perfil
       FROM barberos b
       INNER JOIN usuarios u ON b.usuario_id = u.id
-    `;
+      `;
 
     const rows = await db.query(query);
 
@@ -96,7 +97,7 @@ const editarBarbero = async (req, res) => {
       FROM barberos b
       INNER JOIN usuarios u ON b.usuario_id = u.id
       WHERE b.id = ?
-    `;
+      `;
     const [barbero] = await db.query(queryBarbero, [id]);
 
     if (!barbero) {
@@ -107,7 +108,7 @@ const editarBarbero = async (req, res) => {
       UPDATE usuarios
       SET nombre = ?, telefono = ?, correo = ?
       WHERE id = ?
-    `;
+        `;
     await db.query(updateUsuarioQuery, [nombre, telefono, email, barbero.usuario_id]);
 
     let nuevaRutaFoto = barbero.foto_perfil; // Mantener la ruta de la foto actual si no se cambia
@@ -118,14 +119,14 @@ const editarBarbero = async (req, res) => {
           fs.unlinkSync(fotoPath); // Eliminar el archivo
         }
       }
-      nuevaRutaFoto = `uploads/${foto.filename}`;
+      nuevaRutaFoto = `uploads / ${ foto.filename } `;
     }
 
     const updateBarberoQuery = `
       UPDATE barberos
       SET descripcion = ?, foto_perfil = ?
       WHERE id = ?
-    `;
+        `;
     await db.query(updateBarberoQuery, [descripcion, nuevaRutaFoto, id]);
 
     res.status(200).json({ mensaje: 'Barbero actualizado correctamente' });
@@ -144,7 +145,7 @@ const eliminarBarbero = async (req, res) => {
       SELECT b.id, b.usuario_id, b.foto_perfil
       FROM barberos b
       WHERE b.id = ?
-    `;
+      `;
     const [barbero] = await db.query(queryBarbero, [id]);
 
     if (!barbero) {
@@ -161,13 +162,13 @@ const eliminarBarbero = async (req, res) => {
     const deleteBarberoQuery = `
       DELETE FROM barberos
       WHERE id = ?
-    `;
+      `;
     await db.query(deleteBarberoQuery, [id]);
 
     const deleteUsuarioQuery = `
       DELETE FROM usuarios
       WHERE id = ?
-    `;
+      `;
     await db.query(deleteUsuarioQuery, [barbero.usuario_id]);
 
     res.status(200).json({ mensaje: 'Barbero eliminado correctamente' });

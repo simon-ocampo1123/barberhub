@@ -1,5 +1,10 @@
 const nodemailer = require('nodemailer');
 
+// Validación temprana de variables de entorno
+if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) {
+  console.warn('⚠️ ADVERTENCIA: Las variables EMAIL_USER y/o EMAIL_PASSWORD no están configuradas en .env. El envío de correos fallará.');
+}
+
 // Configuración del transporter (ajusta según tu proveedor de correo)
 const transporter = nodemailer.createTransport({
   service: 'gmail',

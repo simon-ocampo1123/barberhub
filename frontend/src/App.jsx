@@ -1,11 +1,13 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import Home from './pages/Home/Home.jsx';
+import Home from './Pages/Home/Home.jsx';
 import Login from './components/Login/Login';
 import Register from './components/Register/Register';
 import Booking from './components/Booking/Booking.jsx'
 import ForgotPassword from './components/ForgotPassword/ForgotPassword';
 import Dashboard from './Pages/Dashboard/Dashboard';
+import Profile from './Pages/Profile/Profile.jsx';
+import MyAppointments from './Pages/MyAppointments/MyAppointments.jsx';
 import AdminBarbero from './components/BarberManager/AdminBarbero.jsx'; 
 import './App.css';
 
@@ -32,10 +34,17 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/booking" element={<Booking />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
 
         {/* Rutas protegidas */}
+        <Route 
+          path="/booking" 
+          element={
+            <ProtectedRoute>
+              <Booking />
+            </ProtectedRoute>
+          } 
+        />
         <Route 
           path="/dashboard" 
           element={
@@ -49,6 +58,22 @@ function App() {
           element={
             <ProtectedRoute>
               <AdminBarbero />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/profile" 
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/mis-citas" 
+          element={
+            <ProtectedRoute>
+              <MyAppointments />
             </ProtectedRoute>
           } 
         />

@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react"
 import { format, addDays } from "date-fns"
 import { es } from "date-fns/locale"
-import { ChevronLeft, ChevronRight, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, X, CheckCircle2 } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 import './Booking.css';
 
 export default function AppointmentForm() {
+  const navigate = useNavigate()
+
   // Estados para almacenar datos
   const [servicios, setServicios] = useState([])
   const [barberos, setBarberos] = useState([])
@@ -14,7 +17,9 @@ export default function AppointmentForm() {
   const [serviciosSeleccionados, setServiciosSeleccionados] = useState([])
   const [barberoSeleccionado, setBarberoSeleccionado] = useState(null)
   const [fechaSeleccionada, setFechaSeleccionada] = useState(new Date())
+  const [calendarioInicio, setCalendarioInicio] = useState(new Date())
   const [horaSeleccionada, setHoraSeleccionada] = useState(null)
+  const [showModal, setShowModal] = useState(false)
 
   // Obtener servicios y barberos al cargar el componente
   useEffect(() => {
@@ -55,15 +60,18 @@ export default function AppointmentForm() {
   }
 
   // Función para confirmar cita
-  const confirmarCita = () => {
+  const confirmarCita = async () => {
     if (!barberoSeleccionado || serviciosSeleccionados.length === 0 || !horaSeleccionada) {
       alert("Por favor completa todos los campos")
       return
     }
 
+    const userData = localStorage.getItem('user');
+    const usuario = userData ? JSON.parse(userData) : { id: 1 };
+
     // Aquí construirías el objeto de cita para enviar al backend
     const cita = {
-      usuario_id: 1, // Esto vendría de la sesión del usuario
+      usuario_id: usuario.id, // Obtenido de la sesión
       barbero_id: barberoSeleccionado,
       servicio_id: serviciosSeleccionados,
       fecha: format(fechaSeleccionada, "yyyy-MM-dd"),
@@ -71,28 +79,53 @@ export default function AppointmentForm() {
       estado: "pendiente",
     }
 
-    console.log("Datos de la cita a enviar:", cita)
-    alert("¡Cita agendada con éxito!")
+    try {
+      const response = await fetch('http://localhost:3001/api/citas', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(cita),
+      });
+
+      if (response.ok) {
+        setShowModal(true)
+      } else {
+        const errorData = await response.json();
+        alert("Error al agendar: " + (errorData.message || "Inténtalo de nuevo"));
+      }
+    } catch (error) {
+      console.error("Error al agendar cita:", error);
+      alert("Error de conexión al intentar agendar la cita.");
+    }
   }
 
   // Generar días para el calendario
   const generarDias = () => {
     const dias = []
     for (let i = 0; i < 14; i++) {
-      const fecha = addDays(new Date(), i)
+      const fecha = addDays(calendarioInicio, i)
       dias.push(fecha)
     }
     return dias
+  }
+
+  const avanzarCalendario = () => setCalendarioInicio(addDays(calendarioInicio, 7))
+  const retrocederCalendario = () => {
+    const nuevaFecha = addDays(calendarioInicio, -7)
+    const hoy = new Date()
+    hoy.setHours(0, 0, 0, 0)
+    setCalendarioInicio(nuevaFecha < hoy ? hoy : nuevaFecha)
   }
 
   return (
     <div className="appointment-container">
       {/* Cabecera con botones de navegación */}
       <div className="appointment-header">
-        <button className="nav-button">
+        <button className="nav-button" onClick={() => navigate(-1)}>
           <ChevronLeft />
         </button>
-        <button className="nav-button">
+        <button className="nav-button" onClick={() => navigate('/')}>
           <X />
         </button>
       </div>
@@ -156,10 +189,10 @@ export default function AppointmentForm() {
             <div className="calendar-header">
               <h3 className="calendar-month">{format(fechaSeleccionada, "MMMM yyyy", { locale: es })}</h3>
               <div className="calendar-nav">
-                <button className="calendar-nav-button">
+                <button className="calendar-nav-button" onClick={retrocederCalendario}>
                   <ChevronLeft />
                 </button>
-                <button className="calendar-nav-button">
+                <button className="calendar-nav-button" onClick={avanzarCalendario}>
                   <ChevronRight />
                 </button>
               </div>
@@ -237,6 +270,36 @@ export default function AppointmentForm() {
           </button>
         </div>
       </div>
+
+      {/* Modal de Éxito Moderno */}
+      {showModal && (
+        <div className="modal-overlay">
+          <div className="barber-modal">
+            <div className="modal-content">
+              <div className="modal-icon">
+                <CheckCircle2 size={40} />
+              </div>
+              <h2 className="modal-title">¡Cita Agendada!</h2>
+              <p className="modal-message">Tu lugar ha sido reservado correctamente.</p>
+              
+              <div className="modal-details">
+                <p><strong>Fecha:</strong> <span>{format(fechaSeleccionada, "dd 'de' MMMM", { locale: es })}</span></p>
+                <p><strong>Hora:</strong> <span>{horaSeleccionada}</span></p>
+              </div>
+
+              <button 
+                className="modal-button" 
+                onClick={() => {
+                  setShowModal(false)
+                  navigate('/')
+                }}
+              >
+                Volver al inicio
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

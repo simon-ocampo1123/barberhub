@@ -35,6 +35,12 @@ export default function ForgotPassword() {
     
     const code = verificationCode.join('');
     
+    if (code.length !== 6) {
+      setError('Por favor, ingresa el código completo de 6 dígitos');
+      setLoading(false);
+      return;
+    }
+    
     try {
       await passwordService.verifyCode(email, code);
       setStep(3);

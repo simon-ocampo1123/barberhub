@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const multer = require('multer');
+const path = require('path');
 const { testConnection } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const passwordRoutes = require('./routes/passwordRoutes');
@@ -10,6 +11,7 @@ const barberoRoutes = require('./routes/barberRoutes');
 const getBarbers = require('./routes/barberHomeRoutes');
 const getServicios = require('./routes/servicesHomeRoutes');
 const getHorarios = require('./routes/horarioRoutes');
+const citasRoutes = require('./routes/citasRoutes');
 
 // Configuración de Multer
 const storage = multer.diskStorage({
@@ -61,6 +63,9 @@ app.use("/api/getServicios", getServicios);
 
 //ruta para traer los horarios
 app.use("/api/getHorarios", getHorarios);
+
+// Rutas de citas
+app.use("/api/citas", citasRoutes);
 
 // Iniciar el servidor
 const PORT = process.env.PORT || 3001;

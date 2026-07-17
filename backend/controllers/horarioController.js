@@ -1,45 +1,85 @@
 const pool = require("../config/db"); // Tu conexión a la base de datos
 
+// Días de la semana en español para coincidir con el enum en la DB
+const DIAS_SEMANA = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
 const getHorarios = async (req, res) => {
     try {
-        console.log("Datos recibidos:", req.body); // 👀 Revisa esto en la consola
+        const { barbero, fecha } = req.query; // GET usa req.query, no req.body
 
-        const { barberoId, fecha, hora } = req.body;
-
-        if (!barberoId || !fecha || !hora) {
+        if (!barbero || !fecha) {
             return res.status(400).json({ error: "Faltan datos en la solicitud" });
         }
 
-        console.log("Verificando disponibilidad para:", { barberoId, fecha, hora });
+        // Obtener el día de la semana a partir de la fecha
+        // Asegurar que la fecha se procese en la zona horaria local para evitar desfasajes
+        const partesFecha = fecha.split("-"); // [YYYY, MM, DD]
+        const fechaObj = new Date(partesFecha[0], partesFecha[1] - 1, partesFecha[2]);
+        const diaSemana = DIAS_SEMANA[fechaObj.getDay()];
 
-        // Buscar si el barbero tiene citas en esa fecha y hora
-        const [citas] = await pool.query(
-            "SELECT * FROM citas WHERE barbero_id = ? AND fecha = ? AND hora = ? AND estado != 'Cancelada'",
-            [barberoId, fecha, hora]
-        );
+        // 1. Obtener horario del barbero para ese día
+        const queryHorario = `
+            SELECT hora_inicio, hora_fin 
+            FROM horarios_barberos 
+            WHERE barbero_id = ? AND dia_semana = ? AND activo = 1
+        `;
+        const horariosBarbero = await pool.query(queryHorario, [barbero, diaSemana]);
 
-        console.log("Citas encontradas:", citas);
-
-        if (citas.length > 0) {
-            return res.status(400).json({ disponible: false, mensaje: "El barbero ya tiene una cita en este horario" });
+        // Si el barbero no trabaja ese día
+        if (!horariosBarbero || horariosBarbero.length === 0) {
+            return res.status(200).json({ mañana: [], tarde: [] });
         }
 
-        // Buscar disponibilidad en la tabla de horarios
-        const [disponibilidad] = await pool.query(
-            "SELECT * FROM horarios WHERE barbero_id = ? AND fecha = ? AND hora_inicio <= ? AND hora_fin > ?",
-            [barberoId, fecha, hora, hora]
-        );
+        const { hora_inicio, hora_fin } = horariosBarbero[0];
 
-        console.log("Disponibilidad encontrada:", disponibilidad);
+        // 2. Obtener las citas que ya tiene el barbero en esa fecha
+        const queryCitas = `
+            SELECT hora 
+            FROM citas 
+            WHERE barbero_id = ? AND fecha = ? AND estado != 'cancelada'
+        `;
+        const citasExistentes = await pool.query(queryCitas, [barbero, fecha]);
 
-        if (disponibilidad.length === 0) {
-            return res.status(400).json({ disponible: false, mensaje: "El barbero no trabaja en este horario" });
+        // Mapear las citas a un array de horas ocupadas para fácil comparación (ej: "09:00")
+        const horasOcupadas = citasExistentes.map(cita => {
+            // cita.hora puede venir como "09:00:00", la acortamos a "09:00"
+            return typeof cita.hora === 'string' ? cita.hora.substring(0, 5) : cita.hora;
+        });
+
+        // 3. Generar franjas horarias (intervalos de 1 hora)
+        let horaActual = parseInt(hora_inicio.split(":")[0]);
+        const horaFinNum = parseInt(hora_fin.split(":")[0]);
+
+        const franjasMañana = [];
+        const franjasTarde = [];
+
+        while (horaActual < horaFinNum) {
+            // Formatear a dos dígitos (ej: "09", "10")
+            const horaString = horaActual.toString().padStart(2, '0') + ":00";
+
+            // Determinar si está disponible
+            const disponible = !horasOcupadas.includes(horaString);
+
+            const slot = { hora: horaString, disponible };
+
+            // Separar en mañana (< 12) y tarde (>= 12)
+            if (horaActual < 12) {
+                franjasMañana.push(slot);
+            } else {
+                franjasTarde.push(slot);
+            }
+
+            horaActual++;
         }
 
-        return res.status(200).json({ disponible: true, mensaje: "El barbero está disponible" });
+        // 4. Retornar el objeto estructurado para el frontend
+        return res.status(200).json({
+            mañana: franjasMañana,
+            tarde: franjasTarde
+        });
 
     } catch (error) {
-        console.error("Error al verificar disponibilidad:", error);
+        console.error("Error al obtener disponibilidad:", error);
         res.status(500).json({ error: "Error en el servidor" });
     }
 };

@@ -8,7 +8,7 @@ exports.register = async (req, res) => {
     const { nombre, telefono, correo, contraseña, rol = 'cliente' } = req.body;
 
     // Verificar si el correo ya existe
-    const [existingUsers] = await db.query(
+    const existingUsers = await db.query(
       'SELECT * FROM usuarios WHERE correo = ?',
       [correo]
     );

@@ -4,7 +4,7 @@ const db = require('../config/db');
 const getBarbers = async (req, res) => {
   try {
     const queryBarber = `
-      SELECT u.id, u.nombre, b.foto_perfil 
+      SELECT b.id AS id, u.nombre, b.foto_perfil 
       FROM usuarios u
       JOIN barberos b ON u.id = b.usuario_id
       WHERE u.rol = 'barbero';
